@@ -13,14 +13,9 @@ asarUnpack:
     - resources/**
 win:
     target:
-        - target: zip
-          arch:
-              - x64
-              - arm64
         - target: nsis
           arch:
               - x64
-              - arm64
     icon: assets/icons/icon.ico
 
 nsis:
@@ -43,7 +38,7 @@ mac:
     icon: media/feishin.icon
     type: distribution
     hardenedRuntime: false
-    identity: "-"
+    identity: '-'
     entitlements: build/entitlements.mac.plist
     entitlementsInherit: build/entitlements.mac.plist
     gatekeeperAssess: false
@@ -71,7 +66,7 @@ npmRebuild: false
 afterAllArtifactBuild: scripts/after-all-artifact-build.mjs
 publish:
     provider: github
-    owner: jeffvli
+    owner: COWGRAMMAR
     repo: feishin
     channel: latest
     releaseType: draft

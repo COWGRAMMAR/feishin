@@ -57,7 +57,7 @@ const ALPHA_UPDATER_CONFIG: {
 };
 
 const GITHUB_UPDATER_CONFIG = {
-    owner: 'jeffvli',
+    owner: 'COWGRAMMAR',
     provider: 'github' as const,
     repo: 'feishin',
 };
