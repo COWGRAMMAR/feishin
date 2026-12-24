@@ -188,7 +188,7 @@ const song = z.object({
     bitRate: z.number().optional(),
     bpm: z.number().optional(),
     channelCount: z.number().optional(),
-    contentType: z.string(),
+    contentType: z.string().optional(),
     contributors: z.array(contributor).optional(),
     coverArt: z.string().optional(),
     created: z.string(),
@@ -394,6 +394,14 @@ const randomSongListParameters = z.object({
     fromYear: z.number().optional(),
     genre: z.string().optional(),
     musicFolderId: z.string().optional(),
+    size: z.number().optional(),
+    toYear: z.number().optional(),
+});
+
+const randomSongListMultipleFolderIdsParameters = z.object({
+    fromYear: z.number().optional(),
+    genre: z.string().optional(),
+    musicFolderId: z.union([z.string(), z.array(z.string())]).optional(),
     size: z.number().optional(),
     toYear: z.number().optional(),
 });
@@ -938,6 +946,7 @@ export const ssType = {
         getTranscodeStream: getTranscodeStreamParameters,
         jukeboxControl: jukeboxControlParameters,
         randomSongList: randomSongListParameters,
+        randomSongListMultipleFolderIds: randomSongListMultipleFolderIdsParameters,
         removeFavorite: removeFavoriteParameters,
         reportPlayback: reportPlaybackParameters,
         savePlayQueueByIndex: savePlayQueueByIndexParameters,
